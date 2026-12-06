@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a2b"><meta name="description" content="A simple digital attendance manager for college classes.">
+  <title>ClassTrack — Attendance Manager</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>class<span class="brand-light">track</span><small>CLASSROOM MANAGEMENT</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="attendance"><span>☑</span> Take attendance</button>
+      <button class="nav-item" data-page="students"><span>♙</span> Students</button>
+      <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><strong>Stay on top of class</strong><p>Record attendance in seconds and keep everyone informed.</p></div><div class="profile"><div class="avatar">AJ</div><div><strong>Alex Johnson</strong><small>Class professor</small></div><span class="dots">•••</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumbName">Overview</b></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><div class="avatar small">AJ</div></div></header>
+    <div class="content">
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><div class="eyebrow">MONDAY, YOUR CLASS AT A GLANCE</div><h1>Good morning, Alex <span>✦</span></h1><p class="muted">Here’s what’s happening with your class today.</p></div><button class="btn primary" data-go="attendance">＋ Take attendance</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalCount">40</strong><small class="positive">● Enrolled in your class</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green">✓</span></div><strong id="presentCount">—</strong><small id="presentSub" class="muted">No attendance recorded yet</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Absent today</span><span class="stat-icon orange">!</span></div><strong id="absentCount">—</strong><small id="absentSub" class="muted">No attendance recorded yet</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Attendance rate</span><span class="stat-icon purple">↗</span></div><strong id="rateCount">—</strong><small class="muted">Based on today’s class</small></article>
+        </div>
+        <div class="section-grid">
+          <article class="panel attendance-panel"><div class="panel-head"><div><h2>Today’s attendance</h2><p class="muted">Your class attendance summary</p></div><button class="text-btn" data-go="attendance">Manage <span>→</span></button></div><div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donutRate">—</strong><small>Attendance</small></div></div><div class="legend"><div><i class="dot green-dot"></i><span>Present</span><b id="legendPresent">—</b></div><div><i class="dot orange-dot"></i><span>Absent</span><b id="legendAbsent">—</b></div><div><i class="dot gray-dot"></i><span>Not marked</span><b id="legendUnmarked">40</b></div></div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Needs your attention</h2><p class="muted">Follow up with absent students</p></div><span class="pill warning" id="followupCount">0 absent</span></div><div id="followupList" class="follow-list"><div class="empty-state">Take attendance to see students who need follow-up.</div></div><button class="btn secondary full" data-go="reports">View attendance report</button></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-head"><div><h2>Recent attendance</h2><p class="muted">Your latest class records</p></div><button class="text-btn" data-go="reports">See all →</button></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>CLASS</th><th>PRESENT</th><th>ABSENT</th><th>RATE</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty-cell">No attendance records yet. Start by taking today’s attendance.</td></tr></tbody></table></div></article>
+      </section>
+      <section class="page" id="page-attendance">
+        <div class="page-heading"><div><div class="eyebrow">CLASSROOM</div><h1>Take attendance</h1><p class="muted">Mark who’s here and who’s missing. Your changes are saved on this device.</p></div><button class="btn secondary" id="exportToday">↓ Export CSV</button></div>
+        <div class="panel attendance-toolbar"><div class="date-field"><label for="attendanceDate">CLASS DATE</label><input type="date" id="attendanceDate"></div><div class="toolbar-actions"><button class="btn light" id="markAll">✓ Mark all present</button><button class="btn primary" id="saveAttendance">Save attendance</button></div></div>
+        <div class="attendance-summary" id="attendanceSummary"><span><i class="dot green-dot"></i><b id="aPresent">0</b> Present</span><span><i class="dot orange-dot"></i><b id="aAbsent">0</b> Absent</span><span><i class="dot gray-dot"></i><b id="aUnmarked">40</b> Not marked</span><span class="summary-spacer"></span><span id="saveStatus" class="muted">Unsaved changes</span></div>
+        <div class="panel roster-panel"><div class="roster-head"><div><h2>Student register <span class="count-badge" id="rosterCount">40</span></h2><p class="muted">Select a status for each student</p></div><div class="roster-filters"><input id="studentSearch" type="search" placeholder="⌕  Search students…"><select id="statusFilter"><option value="all">All students</option><option value="present">Present</option><option value="absent">Absent</option><option value="unmarked">Not marked</option></select></div></div><div class="table-wrap"><table class="roster-table"><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>CONTACT</th><th>ATTENDANCE STATUS</th></tr></thead><tbody id="rosterRows"></tbody></table></div><div class="roster-footer"><span id="showingCount">Showing 40 students</span><span>Changes are stored locally in this browser</span></div></div>
+      </section>
+      <section class="page" id="page-students">
+        <div class="page-heading"><div><div class="eyebrow">YOUR CLASS</div><h1>Students</h1><p class="muted">Manage your class register and parent contact details.</p></div><button class="btn primary" id="addStudent">＋ Add student</button></div>
+        <div class="panel"><div class="roster-head"><div><h2>All students <span class="count-badge" id="studentsCount">40</span></h2><p class="muted">Student information and parent contacts</p></div><input id="directorySearch" type="search" placeholder="⌕  Search students…"></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>PARENT / GUARDIAN</th><th>PHONE</th><th></th></tr></thead><tbody id="directoryRows"></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><div class="eyebrow">INSIGHTS</div><h1>Attendance reports</h1><p class="muted">Review class history and follow up on absences.</p></div><button class="btn primary" id="exportHistory">↓ Export history</button></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Sessions recorded</span><span class="stat-icon blue">▤</span></div><strong id="sessionCount">0</strong><small class="muted">Class days saved</small></article><article class="stat-card"><div class="stat-top"><span>Average attendance</span><span class="stat-icon green">↗</span></div><strong id="averageRate">—</strong><small class="muted">Across recorded sessions</small></article><article class="stat-card"><div class="stat-top"><span>Total absences</span><span class="stat-icon orange">!</span></div><strong id="totalAbsences">0</strong><small class="muted">Across all sessions</small></article><article class="stat-card"><div class="stat-top"><span>Students enrolled</span><span class="stat-icon purple">♙</span></div><strong id="reportStudents">40</strong><small class="muted">Current class register</small></article></div>
+        <article class="panel"><div class="panel-head"><div><h2>Attendance history</h2><p class="muted">Select a date to view its register</p></div></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>PRESENT</th><th>ABSENT</th><th>RATE</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-cell">No records yet.</td></tr></tbody></table></div></article>
+        <article class="panel followup-panel"><div class="panel-head"><div><h2>Parent follow-up list</h2><p class="muted">Students marked absent in the selected date</p></div><input type="date" id="reportDate"></div><div id="parentRows" class="parent-rows"><div class="empty-state">No absence data to show.</div></div></article>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><h2 id="modalTitle">Add student</h2><p class="muted">Add a student to your class register.</p></div><button class="icon-btn" id="closeModal">✕</button></div><form id="studentForm"><label>Student full name<input name="name" required placeholder="e.g. Sarah Perera"></label><label>Student ID<input name="studentId" required placeholder="e.g. STU-041"></label><label>Parent / guardian name<input name="parent" placeholder="e.g. Nimal Perera"></label><label>Parent phone number<input name="phone" placeholder="+94 7X XXX XXXX"></label><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Add student</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
